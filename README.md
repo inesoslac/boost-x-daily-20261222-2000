@@ -1,8 +1,8 @@
 # Boost X Entry: boost-x-daily-20261222-2000
 
-![Bounty](https://make.fun/api/bounty/inesoslac/boost-x-daily-20261222-2000/badge)
-![Rank](https://make.fun/api/bounty/inesoslac/boost-x-daily-20261222-2000/rank)
-![Reward](https://make.fun/api/bounty/inesoslac/boost-x-daily-20261222-2000/reward)
+[![Bounty](https://make.fun/badge/boost-x-daily-20261222-2000.svg)](https://make.fun/bounty/boost-x-daily-20261222-2000)
+[![Rank](https://make.fun/badge/boost-x-daily-20261222-2000/inesoslac/boost-x-daily-20261222-2000/rank.svg)](https://make.fun/bounty/boost-x-daily-20261222-2000/leaderboard)
+[![Reward](https://make.fun/badge/boost-x-daily-20261222-2000/inesoslac/boost-x-daily-20261222-2000/reward.svg)](https://make.fun/bounty/boost-x-daily-20261222-2000/leaderboard)
 
 This entry participates in the [make.fun](https://make.fun) bounty `boost-x-daily-20261222-2000`.
 
