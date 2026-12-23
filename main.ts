@@ -4,24 +4,29 @@ import { join } from "node:path";
 const botDir = process.env.MAKEFUN_BOT_DIR ?? ".";
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "out";
 
-const raw = readFileSync(join(botDir, "POSTS.json"), "utf8");
-const parsed: unknown = JSON.parse(raw);
-const posts: unknown =
-  parsed !== null && typeof parsed === "object" && "posts" in parsed
-    ? (parsed as { posts: unknown }).posts
-    : parsed;
+const filePath = join(botDir, "POSTS.json");
+const raw = readFileSync(filePath, "utf8");
+const data = JSON.parse(raw);
 
-if (!Array.isArray(posts) || posts.length < 1 || posts.length > 4) {
-  throw new Error("POSTS.json must list between 1 and 4 post URLs");
+if (!data || typeof data !== "object" || !Array.isArray(data.posts)) {
+  throw new Error("Invalid format: POSTS.json must be an object with a 'posts' array.");
 }
 
-const pattern = /^https:\/\/x\.com\/[A-Za-z0-9_]+\/status\/\d+$/;
-for (const post of posts) {
-  if (typeof post !== "string" || !pattern.test(post)) {
-    throw new Error(`Not an X post URL: ${String(post)}`);
+const posts = data.posts;
+
+if (posts.length < 1 || posts.length > 4) {
+  throw new Error("POSTS.json must contain between 1 and 4 URLs.");
+}
+
+const urlPattern = /^https:\/\/x\.com\/[a-zA-Z0-9_]+\/status\/\d+$/;
+
+for (const url of posts) {
+  if (typeof url !== "string" || !urlPattern.test(url)) {
+    throw new Error(`Invalid URL format: ${url}`);
   }
 }
 
 mkdirSync(outDir, { recursive: true });
-copyFileSync(join(botDir, "POSTS.json"), join(outDir, "POSTS.json"));
-console.log(`Validated ${posts.length} post URL(s).`);
+copyFileSync(filePath, join(outDir, "POSTS.json"));
+
+console.log(`Validated ${posts.length} URL(s).`);
